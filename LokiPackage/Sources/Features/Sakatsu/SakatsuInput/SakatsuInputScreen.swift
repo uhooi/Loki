@@ -9,13 +9,13 @@ import SakatsuData
 // MARK: Actions
 
 enum SakatsuInputScreenAction {
-    case onSaveButtonClick
     case onErrorAlertDismiss
     case onCancelButtonClick
 }
 
 enum SakatsuInputScreenAsyncAction {
     case task
+    case onSaveButtonClick
 }
 
 // MARK: - View
@@ -36,7 +36,11 @@ struct SakatsuInputScreen: View {
         .toolbar {
             toolbarContent(
                 saveButtonDisabled: viewModel.uiState.sakatsu.facilityName.isEmpty,
-                onSaveButtonClick: { viewModel.send(.screen(.onSaveButtonClick)) },
+                onSaveButtonClick: {
+                    Task {
+                        await viewModel.sendAsync(.screen(.onSaveButtonClick))
+                    }
+                },
                 onCancelButtonClick: { viewModel.send(.screen(.onCancelButtonClick)) },
             )
         }

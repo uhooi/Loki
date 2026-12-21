@@ -84,7 +84,7 @@ let package = Package(
         ),
         .testTarget(
             name: "SakatsuFeatureTests",
-            dependencies: ["SakatsuFeature"],
+            dependencies: ["SakatsuFeature", "SakatsuData"],
             path: "./Tests/Features/SakatsuTests",
         ),
         .target(

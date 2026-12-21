@@ -89,22 +89,6 @@ final class SakatsuInputViewModel: ObservableObject {
         switch action {
         case let .screen(screenAction):
             switch screenAction {
-            case .onSaveButtonClick:
-                Task {
-                    do {
-                        var sakatsus = (try? await sakatsuRepository.sakatsus()) ?? []
-                        if let index = sakatsus.firstIndex(of: uiState.sakatsu) {
-                            sakatsus[index] = uiState.sakatsu
-                        } else {
-                            sakatsus.append(uiState.sakatsu)
-                        }
-                        try await sakatsuRepository.saveSakatsus(sakatsus.sorted(by: { $0.visitingDate > $1.visitingDate }))
-                    } catch {
-                        uiState.sakatsuInputError = .sakatsuSaveFailed
-                    }
-                    onSakatsuSave()
-                }
-
             case .onErrorAlertDismiss:
                 uiState.sakatsuInputError = nil
 
@@ -229,11 +213,34 @@ final class SakatsuInputViewModel: ObservableObject {
                 case let .edit(sakatsu: sakatsu):
                     uiState.sakatsu = sakatsu
                 }
+
+            case .onSaveButtonClick:
+                await saveSakatsu()
             }
 
         case let .view(viewAsyncAction):
             switch viewAsyncAction {
             }
+        }
+    }
+}
+
+// MARK: - Privates
+
+private extension SakatsuInputViewModel {
+    func saveSakatsu() async {
+        let sakatsu = uiState.sakatsu
+        do {
+            var sakatsus = try await sakatsuRepository.sakatsus()
+            if let index = sakatsus.firstIndex(of: sakatsu) {
+                sakatsus[index] = sakatsu
+            } else {
+                sakatsus.append(sakatsu)
+            }
+            try await sakatsuRepository.saveSakatsus(sakatsus.sorted { $0.visitingDate > $1.visitingDate })
+            onSakatsuSave()
+        } catch {
+            uiState.sakatsuInputError = .sakatsuSaveFailed
         }
     }
 }
