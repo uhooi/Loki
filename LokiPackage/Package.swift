@@ -5,7 +5,6 @@ import PackageDescription
 let debugOtherSwiftFlags = [
     "-Xfrontend", "-warn-long-expression-type-checking=500",
     "-Xfrontend", "-warn-long-function-bodies=500",
-    "-strict-concurrency=complete",
     "-enable-actor-data-race-checks",
 ]
 
