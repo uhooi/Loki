@@ -31,6 +31,14 @@ struct SakatsuListUiState {
                 }
         }
     }
+
+    mutating func removeSakatsus(at offsets: IndexSet) {
+        let visible = filteredSakatsus
+        let ids = Set(offsets.compactMap { index in
+            visible.indices.contains(index) ? visible[index].id : nil
+        })
+        sakatsus.removeAll { ids.contains($0.id) }
+    }
 }
 
 // MARK: - Actions
@@ -77,7 +85,7 @@ final class SakatsuListViewModel: ObservableObject {
         self.repository = repository
     }
 
-    func send(_ action: SakatsuListAction) { // swiftlint:disable:this cyclomatic_complexity function_body_length
+    func send(_ action: SakatsuListAction) { // swiftlint:disable:this cyclomatic_complexity
         let message = "\(#function) action: \(action)"
         Logger.standard.debug("\(message, privacy: .public)")
 
@@ -125,12 +133,7 @@ final class SakatsuListViewModel: ObservableObject {
 
             case let .onDelete(offsets: offsets):
                 let oldValue = uiState.sakatsus
-                for index in offsets {
-                    let sakatsu = uiState.filteredSakatsus[index]
-                    if let firstIndex = uiState.sakatsus.firstIndex(of: sakatsu) {
-                        uiState.sakatsus.remove(at: firstIndex)
-                    }
-                }
+                uiState.removeSakatsus(at: offsets)
                 Task {
                     do {
                         try await repository.saveSakatsus(uiState.sakatsus)
