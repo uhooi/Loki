@@ -9,6 +9,7 @@ let debugOtherSwiftFlags = [
 ]
 
 let swiftSettings: [PackageDescription.SwiftSetting] = [
+    .strictMemorySafety(), // SE-0458
     .unsafeFlags(debugOtherSwiftFlags, .when(configuration: .debug)),
     .enableUpcomingFeature("ExistentialAny"), // SE-0335
     .enableUpcomingFeature("InternalImportsByDefault"), // SE-0409
