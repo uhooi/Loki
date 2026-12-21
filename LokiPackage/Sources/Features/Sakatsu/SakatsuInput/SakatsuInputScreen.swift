@@ -1,10 +1,8 @@
 import SwiftUI
 import os
+import SakatsuData
 import LogCore
 import UICore
-#if DEBUG
-import SakatsuData
-#endif
 
 // MARK: Actions
 

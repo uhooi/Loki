@@ -8,10 +8,14 @@ struct SettingsScenarios: @preconcurrency ScenarioProvider {
         playbook.addScenarios(of: "Settings") {
             Scenario("Settings", layout: .fill) {
                 NavigationStack {
+                    #if DEBUG
                     SettingsScreen(
                         onLicensesButtonClick: {},
                         onDebugButtonClick: {},
                     )
+                    #else
+                    SettingsScreen(onLicensesButtonClick: {})
+                    #endif
                 }
             }
         }
