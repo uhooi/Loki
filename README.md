@@ -41,7 +41,7 @@ Loki（ロキ）は、サ活の記録に特化したアプリです。
 ### 必要条件
 
 - macOS 26.6+
-- Xcode 27.0 (Swift 6.4)
+- Xcode 27.1 (Swift 6.4)
 - Make
 - Mint
 
